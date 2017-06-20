@@ -6,6 +6,7 @@ Software Architecture
 --
 
 The individual aspects of the Online Surface Reconstruction pipeline are separated into distinct classes and can be exchanged easily. 
+All classes and functions live in the `osr` namespace and possibly sub-namespaces thereof.
 The following figure shows an overview of the software architecture.
 
 ![Software Architecture](wiki/res/Overview.jpg)
@@ -18,10 +19,18 @@ The only difference between the two specializations `Data` and `DataGL` is that 
 Otherwise, the two classes are equivalent.
 
 The data object in turn encapsulates the various aspects in separate sub-objects:
-- `MeshSettings`: This object holds the reconstruction parameters.
-- `Optimizer`: This object is responsible for optimizing the fields.
-- `THierarchy`: This object is responsible for maintaining the input point data in a hierarchical fashion and for issuing optimization calls for the fields. The actual type of this object is typedef'd in `HierarchyDecl.h` and `HierarchyDef.h` in order to allow exchangeability.
-- `Scan`: Every scan object holds input data from a single scan. This must always include point positions and may also include point normals, colors, and adjacency information. The scans that are held in the data object have not been integrated in the hierarchy yet. As soon as they are integrated, they will be removed from the data object.
-- `ExtractedMesh`: This object is responsible for maintaining the result of the surface reconstruction in form of a mesh. The `THierarchy` is responsible for passing a set of modified points as soon as the fields change due to optimization.
+- **`MeshSettings`**: This object holds the reconstruction parameters.
+- **`Optimizer`**: This object is responsible for optimizing the fields.
+- **`THierarchy`**: This object is responsible for maintaining the input point data in a hierarchical fashion and for issuing optimization calls for the fields. The actual type of this object is typedef'd in `HierarchyDecl.h` and `HierarchyDef.h` in order to allow exchangeability.
+- **`Scan`**: Every scan object holds input data from a single scan. This must always include point positions and may also include point normals, colors, and adjacency information. The scans that are held in the data object have not been integrated in the hierarchy yet. As soon as they are integrated, they will be removed from the data object.
+- **`ExtractedMesh`**: This object is responsible for maintaining the result of the surface reconstruction in form of a mesh. The `THierarchy` is responsible for passing a set of modified points as soon as the fields change due to optimization.
+
+
+GUI Mode
+--
+GUI mode provides additional functionality over command line mode.
+The following section contains GUI mode-specific documentation.
+- [ScanLoader - Interfacing with other scanners](ScanLoader)
+- [HierarchyTools - Modifying point data](Tools)
 
 to be continued...
