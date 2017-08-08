@@ -131,7 +131,7 @@ To fill a hole, perform the following steps:
 1. Activate the tool
 2. Whenever the mouse is over a part of the surface, you will see a selection sphere. This sphere lets you pick the points that you want to use for reconstruction. You can change the size of the sphere with the mouse wheel while holding down the Ctrl key. Place a couple of those spheres around the hole by clicking while holding down the Shift key.
 3. Click **Calculate Basis** in the auxiliary window in the top right corner. This will display a plane over which the RBF will be defined.
-4. Now you can add more points by holding down the left mouse button and the Ctrl key and moving the mouse over the plane. This will generate new points within the sphere. You may again change the size of the sphere with the mouse wheel while holding down the Ctrl key. If now points are generated, the RBF might not pass through the sphere. In this case, try enlarging the sphere.
+4. Now you can add more points by holding down the left mouse button and the Ctrl key and moving the mouse over the plane. This will generate new points within the sphere. You may again change the size of the sphere with the mouse wheel while holding down the Ctrl key. If no points are generated, the RBF might not pass through the sphere. In this case, try enlarging the sphere.
 5. As soon as you release the mouse button, the new points will be added as a new scan and you can integrate them in the hierarchy.
 
 In practice, this may look as follows:
