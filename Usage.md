@@ -27,7 +27,7 @@ GUI Mode
 
 The application starts with the following screen:
 
-![Startup of application](res/ScreenshotBlank.PNG)
+![Startup of application](res/ScreenshotBlank.jpg)
 
 The elements from top to bottom are used for the following functionalities:
 
@@ -75,7 +75,7 @@ First, start by loading scans into the application.
 Either from files or by scanner-specific [ScanLoaders](ScanLoader).
 These scans will then be displayed in the scan list of the main window:
 
-![Scan List](res/ScanList.PNG)
+![Scan List](res/ScanList.jpg)
 
 The name of every scan is followed by a couple of buttons with the following functionality:
 
@@ -136,9 +136,33 @@ To fill a hole, perform the following steps:
 
 In practice, this may look as follows:
 
-![Fill Holes - Define Basis](res/FillHole1.PNG)
+![Fill Holes - Define Basis](res/FillHole1.jpg)
 
-![Fill Holes - Add Points](res/FillHole3.PNG)
+![Fill Holes - Add Points](res/FillHole3.jpg)
 
-![Fill Holes - Added to Reconstruction](res/FillHole4.PNG)
+![Fill Holes - Added to Reconstruction](res/FillHole4.jpg)
 
+### Delete Points Tool
+
+This is a rather simple tool.
+It deleted all points within the selection.
+After you activate the tool, you can modify the selection by moving the mouse over a surface (which will present you the selection sphere).
+You can change the size of the sphere with the mouse wheel while holding down the Ctrl key.
+When you click while holding down the Ctrl key, all points within the selection will be deleted.
+
+### Smooth Tool
+
+The smooth tool allows you to smooth the points in the hierarchy with a simple Gaussian.
+You can modify the relative smoothing amount in the three principal axes within a point's local coordinate system defined by its orientation field, e.g. it might be beneficial to smooth only in the normal direction.
+These relative smoothing amounts can be chosen with the three sliders in the top right corner.
+The **U** direction is the direction indicated by the red line when you move your mouse over the surface.
+This direction can be changed with the mouse wheel by holding down the Shift key.
+The **V** direction is the direction perpendicular to that and **N** denotes the normal direction.
+
+In order to apply the smoothing, you need to define a region in which you smooth and a neighbor search radius.
+Both are defined with the selection spheres introduced earlier.
+You can change the size of the region with Ctrl + mouse wheel and the neighbor search radius with Ctrl + Shift + mouse wheel.
+
+After you have set up these parameters, you can start smoothing by holding down the Ctrl key and the left mouse button and moving the mouse over the surface.
+The points that are modified will be shown during this process.
+After you release the mouse button, the data is automatically integrated in the hierarchy and the mesh is updated.
