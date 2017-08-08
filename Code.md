@@ -5,7 +5,7 @@ The individual aspects of the Online Surface Reconstruction pipeline are separat
 All classes and functions live in the `osr` namespace and possibly sub-namespaces thereof.
 The following figure shows an overview of the software architecture.
 
-![Software Architecture](wiki/res/Overview.jpg)
+![Software Architecture](res/Overview.jpg)
 
 The application can be run in GUI mode or as a command line application.
 The `main()` entry point dispatches the startup to either the `Viewer` (in case of GUI mode) or the `BatchSession` (in case of command line mode).
