@@ -14,7 +14,7 @@ Level Data Structure
 Every level is stored separately in `std::vector<LevelInfo> HierarchyMortonMultiPass::mLevels`.
 Every entry in this vector represents a single level, where the first entry (index 0) is the finest level with the original points.
 The links between the levels are kept entirely implicit through the Morton Code-based addressing scheme, which will be explained shortly.
-In essence, each level contains a `DataContainer originalData` where the data of all nodes of that level is stored sequentially.
+In essence, each level contains a `DataContainer originalData` where the data of all nodes of that level are stored sequentially.
 New nodes will just be appended to the end of this structure and node removal leaves gaps in the list.
 
 Additionally, each level will also contain a number of shifted representations of its data in `MortonContainer<ShiftedRepresentation> shiftedSequences[SHIFTS]`, which will be used for neighbor queries.
@@ -29,7 +29,7 @@ This offset is used to convert between global and tree-local coordinates, which 
 Hierarchy Initialization
 --
 
-*The following explanations refer to osr::HierarchyMortonMultiPass::Hierarchy::updateHierarchy()` in an empty hierarchy.*
+*The following explanations refer to `osr::HierarchyMortonMultiPass::Hierarchy::updateHierarchy()` in an empty hierarchy.*
 
 When new points are added to the hierarchy for the first time, the hierarchy's `origin` is set such that all points lie in the positive octant.
 At the same time, a reasonable `gridSize` is approximated that achieves a desired number of points per grid cell.
@@ -44,7 +44,7 @@ Every node in every level (including single points in the finest level) will be 
 For the nodes in level 1 (the second-finest level), this is the quantized grid coordinate calculated ealier.
 Every coarser level will increase the grid size used for quanitzation by a factor of 2, yielding larger cells.
 Between the finest and second-finest level, the factor is `2^CELL_OVER_SUBDIV` (at the point of this writing, `CELL_OVER_SUBDIV=4`) in order to account for the larger number of points within a grid cell in the finest level.
-This over-subdivision will is used to increase the diversity of Morton Codes in the finest level, resulting in a more faithful approximated neighbor graph.
+This over-subdivision is used to increase the diversity of Morton Codes in the finest level, resulting in a more faithful approximated neighbor graph.
 It does not guarantee that every point has a unique Morton Code, though.
 On coarser levels, every node has a unique Morton code, i.e. there is only a single node that represents a cell.
 
