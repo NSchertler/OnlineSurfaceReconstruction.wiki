@@ -21,6 +21,9 @@ The data object in turn encapsulates the various aspects in separate sub-objects
 - **`Scan`**: Every scan object holds input data from a single scan. This must always include point positions and may also include point normals, colors, and adjacency information. The scans that are held in the data object have not been integrated in the hierarchy yet. As soon as they are integrated, they will be removed from the data object.
 - **`ExtractedMesh`**: This object is responsible for maintaining the result of the surface reconstruction in form of a mesh. The `THierarchy` is responsible for passing a set of modified points as soon as the fields change due to optimization.
 
+Internals
+--
+- [Data Structure of the MortonMultiPass Hierarchy](MortonMultiPass)
 
 GUI Mode
 --
